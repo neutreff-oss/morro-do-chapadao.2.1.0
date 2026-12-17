@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORRO DO CHAPADÃO 🇧🇷 — Site Oficial | Life City RP Mobile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            mcGreen: '#009c3b',
+            mcGreenDark: '#006b29',
+            mcYellow: '#ffdf00',
+            mcBlue: '#002776',
+            mcBlueLight: '#0f4c9a',
+            mcBg: '#040a06',
+            mcSurface: '#08150d',
+          },
+          fontFamily: {
+            display: ['Oswald', 'Rajdhani', 'sans-serif'],
+            tech: ['Rajdhani', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #040a06;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 156, 59, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(255, 223, 0, 0.08), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(0, 39, 118, 0.16), transparent 40%);
+      background-attachment: fixed;
+    }
+    .glass {
+      background: rgba(8, 21, 13, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 156, 59, 0.25);
+    }
+    .glass-strong {
+      background: rgba(6, 16, 10, 0.9);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 223, 0, 0.22);
+    }
+    .neon-green {
+      box-shadow: 0 0 25px rgba(0, 156, 59, 0.28);
+    }
+    .neon-yellow {
+      box-shadow: 0 0 22px rgba(255, 223, 0, 0.22);
+    }
+    .hero-bg {
+      background-image:
+        linear-gradient(180deg, rgba(4, 10, 6, 0.55) 0%, rgba(4, 10, 6, 0.92) 100%),
+        radial-gradient(circle at 50% 30%, rgba(0, 156, 59, 0.35), transparent 55%),
+        repeating-linear-gradient(45deg, rgba(0, 156, 59, 0.04) 0px, rgba(0, 156, 59, 0.04) 2px, transparent 2px, transparent 14px);
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #040a06; }
+    ::-webkit-scrollbar-thumb { background: #006b29; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #009c3b; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-mcGreen selection:text-white">
+
+  <!-- Barra de Manutenção (se ativada nas configurações) -->
+  <div id="maintenanceBanner" class="hidden bg-mcYellow text-mcBg text-center py-2 px-4 text-xs sm:text-sm font-bold tracking-wide z-50">
+    <i class="fa-solid fa-triangle-exclamation mr-2"></i><span id="maintenanceText"></span>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-40 glass border-b border-mcGreen/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <button onclick="navigate('home')" class="flex items-center gap-3 text-left group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-mcGreen via-mcGreenDark to-mcBlue p-[1.5px] neon-green">
+          <div class="w-full h-full rounded-[10px] bg-mcBg flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 64 64" class="w-9 h-9" aria-label="Logo Morro do Chapadão">
+              <polygon points="32,6 58,32 32,58 6,32" fill="#009c3b" opacity="0.25"/>
+              <polygon points="32,12 52,32 32,52 12,32" fill="none" stroke="#ffdf00" stroke-width="2.5"/>
+              <text x="32" y="38" text-anchor="middle" fill="#ffffff" font-family="Oswald, sans-serif" font-weight="700" font-size="20">MC</text>
+              <circle cx="32" cy="18" r="3" fill="#002776"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="font-display font-bold text-lg sm:text-xl tracking-wider text-white leading-none group-hover:text-mcYellow transition">
+            MORRO DO CHAPADÃO <span class="text-sm">🇧🇷</span>
+          </div>
+          <div class="text-[10px] font-tech tracking-[0.22em] text-mcYellow/90 uppercase mt-0.5">
+            Life City RP Mobile
+          </div>
+        </div>
+      </button>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-2">
+        <button onclick="navigate('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-mcGreen/20 transition" data-route="home">Início</button>
+        <button onclick="navigate('recruitment')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-mcGreen/20 transition" data-route="recruitment">Recrutamento</button>
+        <button onclick="navigate('member')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-mcGreen/20 transition" data-route="member">Área do Membro</button>
+        <button onclick="navigate('admin')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold bg-mcBlue/70 hover:bg-mcBlueLight border border-mcYellow/30 text-mcYellow transition flex items-center gap-2" data-route="admin">
+          <i class="fa-solid fa-shield-halved text-xs"></i> Painel Admin
+        </button>
+      </nav>
+
+      <!-- Botão Mobile -->
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg glass text-white" aria-label="Abrir Menu">
+        <i id="mobileMenuIcon" class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-mcGreen/20 bg-mcBg/95 px-4 py-3 space-y-2">
+      <button onclick="navigate('home'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-lg hover:bg-mcGreen/20 text-sm font-medium">Início</button>
+      <button onclick="navigate('recruitment'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-lg hover:bg-mcGreen/20 text-sm font-medium">Recrutamento</button>
+      <button onclick="navigate('member'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-lg hover:bg-mcGreen/20 text-sm font-medium">Área do Membro</button>
+      <button onclick="navigate('admin'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-lg bg-mcBlue/70 text-mcYellow text-sm font-semibold">Painel Admin</button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal SPA -->
+  <main class="flex-1 w-full">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="route-view fade-in">
+      <div class="hero-bg relative overflow-hidden border-b border-mcGreen/25">
+        <div class="absolute inset-0 pointer-events-none">
+          <div class="w-72 h-72 rounded-full bg-mcGreen/20 blur-3xl absolute -top-20 -left-16"></div>
+          <div class="w-72 h-72 rounded-full bg-mcYellow/10 blur-3xl absolute bottom-0 right-0"></div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center relative z-10">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border-mcYellow/40 text-mcYellow text-xs sm:text-sm font-tech tracking-[0.18em] uppercase mb-6 neon-yellow">
+            <i class="fa-solid fa-crown"></i> Life City RP Mobile • Organização Oficial
+          </div>
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-wider text-white drop-shadow-[0_4px_24px_rgba(0,156,59,0.5)]">
+            MORRO DO CHAPADÃO <span class="align-middle">🇧🇷</span>
+          </h1>
+          <p class="mt-4 font-tech font-bold text-xl sm:text-2xl tracking-[0.28em] text-mcYellow uppercase">
+            LEALDADE, RESPEITO E UNIÃO.
+          </p>
+          <p id="homePresentation" class="mt-6 max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed">
+            Bem-vindo à plataforma oficial do Morro do Chapadão no Life City RP Mobile. Uma organização construída sobre disciplina, respeito à hierarquia e irmandade.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Cartões Principais -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-10 sm:-mt-12 pb-20 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a id="supportCardLink" href="https://discord.gg/sSCTwmFxK" target="_blank" rel="noopener noreferrer"
+             class="glass rounded-2xl p-7 flex flex-col justify-between group hover:border-mcBlueLight hover:-translate-y-1.5 transition-all duration-300 shadow-2xl">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-mcBlue/70 border border-mcBlueLight/60 flex items-center justify-center text-white text-2xl mb-5 group-hover:scale-110 transition">
+                <i class="fa-brands fa-discord"></i>
+              </div>
+              <h2 class="font-display text-2xl tracking-wide text-white group-hover:text-mcYellow transition">SUPORTE</h2>
+              <p class="mt-2.5 text-slate-300 text-sm leading-relaxed">
+                Precisa de ajuda? Entre em contato com nossa equipe.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-mcYellow text-sm font-semibold">
+              <span>Abrir Discord</span>
+              <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition"></i>
+            </div>
+          </a>
+
+          <button onclick="navigate('recruitment')"
+                  class="glass-strong rounded-2xl p-7 text-left flex flex-col justify-between group border-mcGreen/60 hover:border-mcYellow hover:-translate-y-1.5 transition-all duration-300 neon-green">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-mcGreen/30 border border-mcGreen flex items-center justify-center text-mcYellow text-2xl mb-5 group-hover:scale-110 transition">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <h2 class="font-display text-2xl tracking-wide text-white group-hover:text-mcYellow transition">RECRUTAMENTO</h2>
+              <p class="mt-2.5 text-slate-300 text-sm leading-relaxed">
+                Quer fazer parte do Morro do Chapadão? Inscreva-se.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-mcGreen font-semibold text-sm group-hover:text-mcYellow transition">
+              <span>Iniciar Inscrição</span>
+              <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+            </div>
+          </button>
+
+          <button onclick="navigate('member')"
+                  class="glass rounded-2xl p-7 text-left flex flex-col justify-between group hover:border-mcYellow/70 hover:-translate-y-1.5 transition-all duration-300 shadow-2xl">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-mcYellow/15 border border-mcYellow/50 flex items-center justify-center text-mcYellow text-2xl mb-5 group-hover:scale-110 transition">
+                <i class="fa-solid fa-id-card-clip"></i>
+              </div>
+              <h2 class="font-display text-2xl tracking-wide text-white group-hover:text-mcYellow transition">JÁ SOU MEMBRO</h2>
+              <p class="mt-2.5 text-slate-300 text-sm leading-relaxed">
+                Já faz parte da organização? Acesse sua área exclusiva.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-mcYellow text-sm font-semibold">
+              <span>Acessar Área</span>
+              <i class="fa-solid fa-right-to-bracket group-hover:translate-x-1 transition"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RECRUTAMENTO ==================== -->
+    <section id="view-recruitment" class="route-view hidden fade-in py-10 sm:py-14 px-4">
+      <div class="max-w-3xl mx-auto">
+        <div id="recruitmentClosedNotice" class="hidden glass rounded-2xl p-8 text-center border-mcYellow/40">
+          <i class="fa-solid fa-lock text-4xl text-mcYellow mb-4"></i>
+          <h2 class="font-display text-2xl text-white">RECRUTAMENTO TEMPORARIAMENTE FECHADO</h2>
+          <p class="text-slate-300 text-sm mt-2">Aguarde a liderança reabrir as inscrições oficiais.</p>
+          <button onclick="navigate('home')" class="mt-6 px-6 py-2.5 rounded-xl bg-mcGreen hover:bg-mcGreenDark text-white font-semibold text-sm">Voltar ao Início</button>
+        </div>
+
+        <div id="recruitmentContainer" class="glass rounded-2xl p-6 sm:p-8 neon-green">
+          <div class="text-center mb-6">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-mcYellow tracking-wide">
+              👑 RECRUTAMENTO OFICIAL — MORRO DO CHAPADÃO
+            </h1>
+            <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+              🔥 Está interessado em fazer parte do MORRO DO CHAPADÃO 🇧🇷? Estamos recrutando novos membros que tenham compromisso, respeito, lealdade e vontade de crescer junto com a família. Preencha o formulário abaixo com atenção. Todas as respostas serão avaliadas pela liderança.
+            </p>
+          </div>
+
+          <div id="recruitmentProgressWrapper" class="mb-8">
+            <div class="flex justify-between text-xs font-tech tracking-wider text-slate-300 mb-2">
+              <span id="stepLabel">ETAPA 1 DE 5</span>
+              <span id="stepPercent">20%</span>
+            </div>
+            <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-mcGreen/30">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-mcGreen via-mcYellow to-mcGreen transition-all duration-500" style="width: 20%;"></div>
+            </div>
+          </div>
+
+          <form id="recruitmentForm" onsubmit="return false;" class="space-y-5">
+            <div id="stepContent"></div>
+
+            <div id="formError" class="hidden p-3 rounded-xl bg-red-500/20 border border-red-500/50 text-red-200 text-sm">
+              <i class="fa-solid fa-circle-exclamation mr-2"></i><span id="formErrorText"></span>
+            </div>
+
+            <div id="formNavButtons" class="flex items-center justify-between gap-4 pt-4 border-t border-white/10">
+              <button type="button" id="btnPrevStep" onclick="prevStep()"
+                      class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Voltar
+              </button>
+              <button type="button" id="btnNextStep" onclick="nextStep()"
+                      class="px-6 py-3 rounded-xl bg-mcGreen hover:bg-mcGreenDark text-white text-sm font-bold transition flex items-center gap-2 neon-green">
+                Continuar <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button type="button" id="btnSubmitForm" onclick="submitRecruitment()"
+                      class="hidden px-6 py-3 rounded-xl bg-mcYellow hover:bg-yellow-300 text-mcBg text-sm font-bold transition flex items-center gap-2 neon-yellow">
+                <i class="fa-solid fa-paper-plane"></i> Finalizar Inscrição
+              </button>
+            </div>
+          </form>
+
+          <div id="recruitmentSuccess" class="hidden text-center py-6 space-y-5 fade-in">
+            <div class="w-16 h-16 mx-auto rounded-full bg-mcGreen/25 border-2 border-mcYellow flex items-center justify-center text-3xl">
+              👑
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-mcYellow">
+              INSCRIÇÃO ENVIADA COM SUCESSO!
+            </h2>
+            <p class="text-slate-200 text-sm sm:text-base">
+              Sua inscrição foi recebida pela liderança. Aguarde a avaliação dos responsáveis.
+            </p>
+            <div class="inline-block glass-strong rounded-xl px-6 py-4 border-mcGreen">
+              <div class="text-xs text-slate-400 uppercase tracking-widest">Seu Protocolo Único</div>
+              <div id="generatedProtocol" class="font-tech text-2xl sm:text-3xl font-bold text-mcYellow tracking-widest mt-1">MC-2026-0000</div>
+            </div>
+            <div class="text-left glass-strong rounded-xl p-5 max-w-md mx-auto">
+              <div class="text-xs font-bold uppercase tracking-wider text-mcGreen mb-3">Regras Importantes</div>
+              <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+                <li>Responda com sinceridade.</li>
+                <li>Não minta nas informações.</li>
+                <li>Respeite todos os membros e a liderança.</li>
+                <li>Aguarde a avaliação dos responsáveis.</li>
+                <li>O preenchimento não garante aprovação.</li>
+              </ul>
+            </div>
+            <div class="pt-2">
+              <button onclick="resetRecruitment(); navigate('home')" class="px-6 py-3 rounded-xl bg-mcGreen hover:bg-mcGreenDark text-white font-semibold text-sm">
+                Voltar à Página Inicial
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ÁREA DO MEMBRO ==================== -->
+    <section id="view-member" class="route-view hidden fade-in py-10 sm:py-14 px-4">
+      <div class="max-w-5xl mx-auto">
+        <div id="memberClosedNotice" class="hidden glass rounded-2xl p-8 text-center border-mcYellow/40">
+          <i class="fa-solid fa-lock text-4xl text-mcYellow mb-4"></i>
+          <h2 class="font-display text-2xl text-white">ÁREA DE MEMBROS INDISPONÍVEL</h2>
+          <p class="text-slate-300 text-sm mt-2">A liderança desativou temporariamente o acesso.</p>
+        </div>
+
+        <div id="memberLoginBox" class="max-w-md mx-auto glass rounded-2xl p-7 sm:p-8 neon-green">
+          <div class="text-center mb-6">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-mcGreen/25 border border-mcYellow/50 flex items-center justify-center text-mcYellow text-2xl mb-3">
+              <i class="fa-solid fa-id-badge"></i>
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-white">ÁREA DO MEMBRO</h1>
+            <p class="text-xs text-slate-400 mt-1">Digite seu nome/nick registrado ou seu ID dentro do jogo.</p>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nome dentro do jogo</label>
+              <input id="memLoginName" type="text" placeholder="Ex: SDD_ARAUJO ou DONO DO MORRO"
+                     class="w-full px-4 py-3 rounded-xl bg-black/50 border border-mcGreen/40 focus:border-mcYellow outline-none text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">ID dentro do jogo</label>
+              <input id="memLoginId" type="text" placeholder="Ex: 3456 ou 1722"
+                     class="w-full px-4 py-3 rounded-xl bg-black/50 border border-mcGreen/40 focus:border-mcYellow outline-none text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Senha / PIN de verificação (opcional)</label>
+              <input id="memLoginPin" type="password" placeholder="Deixe vazio se não tiver PIN"
+                     class="w-full px-4 py-3 rounded-xl bg-black/50 border border-mcGreen/40 focus:border-mcYellow outline-none text-sm text-white">
+            </div>
+            <div id="memberLoginError" class="hidden p-3 rounded-xl bg-red-500/20 border border-red-500/50 text-red-200 text-xs">
+              ACESSO NÃO AUTORIZADO. Seus dados não foram encontrados na lista de membros registrados.
+            </div>
+            <button onclick="memberLogin()" class="w-full py-3 rounded-xl bg-mcGreen hover:bg-mcGreenDark text-white font-bold text-sm transition neon-green">
+              ACESSAR
+            </button>
+          </div>
+        </div>
+
+        <div id="memberDashboard" class="hidden space-y-6">
+          <div class="glass rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-mcYellow/30">
+            <div>
+              <div class="text-xs font-tech tracking-widest text-mcYellow uppercase">Área Exclusiva • Somente Leitura</div>
+              <h2 id="memDashName" class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">—</h2>
+              <div class="flex flex-wrap gap-3 mt-2 text-xs text-slate-300">
+                <span><strong class="text-mcGreen">Nick:</strong> <span id="memDashNick">—</span></span>
+                <span><strong class="text-mcGreen">ID:</strong> <span id="memDashId">—</span></span>
+                <span><strong class="text-mcGreen">Cargo:</strong> <span id="memDashRole">—</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-mcGreen/25 text-mcGreen border border-mcGreen/50 font-semibold" id="memDashStatus">Ativo</span>
+              </div>
+            </div>
+            <button onclick="memberLogout()" class="px-5 py-2.5 rounded-xl bg-red-600/80 hover:bg-red-600 text-white text-sm font-semibold transition flex items-center gap-2 self-start sm:self-center">
+              <i class="fa-solid fa-right-from-bracket"></i> SAIR
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchMemberTab('comunicados')" class="mem-tab px-4 py-2 rounded-xl text-sm font-semibold bg-mcGreen text-white" data-tab="comunicados">COMUNICADOS</button>
+            <button onclick="switchMemberTab('hierarquia')" class="mem-tab px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300" data-tab="hierarquia">HIERARQUIA</button>
+            <button onclick="switchMemberTab('regras')" class="mem-tab px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300" data-tab="regras">REGRAS INTERNAS</button>
+            <button onclick="switchMemberTab('eventos')" class="mem-tab px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300" data-tab="eventos">EVENTOS</button>
+            <button onclick="switchMemberTab('informacoes')" class="mem-tab px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300" data-tab="informacoes">INFORMAÇÕES</button>
+          </div>
+
+          <div id="memberTabContent" class="glass rounded-2xl p-6 min-h-[240px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PAINEL ADMINISTRATIVO ==================== -->
+    <section id="view-admin" class="route-view hidden fade-in py-8 px-4">
+      <div class="max-w-7xl mx-auto">
+        <div id="adminLoginBox" class="max-w-md mx-auto glass rounded-2xl p-7 sm:p-8 border-mcYellow/40 neon-yellow">
+          <div class="text-center mb-6">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-mcBlue/70 border border-mcYellow/60 flex items-center justify-center text-mcYellow text-2xl mb-3">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-white">CENTRAL ADMINISTRATIVA</h1>
+            <p class="text-xs text-slate-400 mt-1">Acesso restrito. Não há cadastro público de administradores.</p>
+          </div>
+          <div class="mb-4 p-3 rounded-xl bg-mcBlue/30 border border-mcBlueLight/50 text-xs text-slate-200">
+            <i class="fa-solid fa-circle-info text-mcYellow mr-1"></i>
+            <strong>Status Supabase:</strong> <span id="supabaseStatusBadge">Aguardando chaves (Modo Demonstração local)</span>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label for="adminAccessCode" class="block text-xs font-semibold text-slate-300 mb-1.5">Código de Acesso Administrativo</label>
+              <div class="relative">
+                <input id="adminAccessCode" type="password" placeholder="Digite o código oficial..."
+                       onkeydown="if(event.key==='Enter') adminLogin()"
+                       class="w-full pl-4 pr-11 py-3 rounded-xl bg-black/50 border border-mcGreen/40 focus:border-mcYellow outline-none text-sm text-white">
+                <button type="button" onclick="toggleAdminCodeVisibility()" aria-label="Mostrar ou ocultar código"
+                        class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-mcYellow transition">
+                  <i id="adminCodeEyeIcon" class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div id="adminLoginError" class="hidden p-3 rounded-xl bg-red-500/20 border border-red-500/50 text-red-200 text-xs">
+              Código inválido. Acesso negado.
+            </div>
+            <button onclick="adminLogin()" class="w-full py-3 rounded-xl bg-mcBlue hover:bg-mcBlueLight border border-mcYellow/40 text-mcYellow font-bold text-sm transition">
+              ACESSAR PAINEL
+            </button>
+          </div>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+          <div class="flex flex-col lg:flex-row gap-6">
+            <aside class="lg:w-64 shrink-0 glass rounded-2xl p-4 flex flex-col justify-between">
+              <div>
+                <div class="px-3 py-2 mb-3 border-b border-white/10">
+                  <div class="text-xs text-mcYellow font-tech uppercase tracking-widest" id="adminRoleBadge">DONO</div>
+                  <div class="font-semibold text-white text-sm truncate" id="adminNameBadge">Administrador</div>
+                </div>
+                <nav class="space-y-1 text-sm" id="adminSidebarNav">
+                  <button onclick="switchAdminTab('dashboard')" data-atab="dashboard" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl bg-mcGreen/25 text-mcYellow font-semibold flex items-center gap-2.5"><i class="fa-solid fa-chart-line w-4"></i> Dashboard</button>
+                  <button onclick="switchAdminTab('recrutamento')" data-atab="recrutamento" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5"><i class="fa-solid fa-file-signature w-4"></i> Recrutamento</button>
+                  <button onclick="switchAdminTab('membros')" data-atab="membros" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5"><i class="fa-solid fa-users w-4"></i> Membros</button>
+                  <button onclick="switchAdminTab('hierarquia')" data-atab="hierarquia" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5"><i class="fa-solid fa-sitemap w-4"></i> Hierarquia</button>
+                  <button onclick="switchAdminTab('comunicados')" data-atab="comunicados" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5"><i class="fa-solid fa-bullhorn w-4"></i> Comunicados</button>
+                  <button onclick="switchAdminTab('regras')" data-atab="regras" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5"><i class="fa-solid fa-scale-balanced w-4"></i> Regras</button>
+                  <button onclick="switchAdminTab('eventos')" data-atab="eventos" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5"><i class="fa-solid fa-calendar-days w-4"></i> Eventos</button>
+                  <button onclick="switchAdminTab('administradores')" data-atab="administradores" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5"><i class="fa-solid fa-user-shield w-4"></i> Administradores</button>
+                  <button onclick="switchAdminTab('historico')" data-atab="historico" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5"><i class="fa-solid fa-clock-rotate-left w-4"></i> Histórico</button>
+                  <button onclick="switchAdminTab('configuracoes')" data-atab="configuracoes" class="admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5"><i class="fa-solid fa-gear w-4"></i> Configurações</button>
+                </nav>
+              </div>
+              <button onclick="adminLogout()" class="mt-6 w-full px-3 py-2.5 rounded-xl bg-red-600/80 hover:bg-red-600 text-white text-sm font-semibold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-right-from-bracket"></i> Sair
+              </button>
+            </aside>
+
+            <div class="flex-1 min-w-0 glass rounded-2xl p-5 sm:p-6" id="adminTabContent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-mcGreen/20 bg-black/50 py-6 px-4 text-center text-xs text-slate-400">
+    <div class="font-display text-sm text-white tracking-wider">MORRO DO CHAPADÃO 🇧🇷</div>
+    <div class="text-mcYellow/80 font-tech tracking-[0.2em] uppercase mt-1">LEALDADE, RESPEITO E UNIÃO.</div>
+    <div class="mt-2">Organização fictícia • Life City RP Mobile</div>
+  </footer>
+
+  <!-- Modal Global -->
+  <div id="globalModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-strong rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 border-mcYellow/40">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+        <h3 id="modalTitle" class="font-display text-xl text-mcYellow">Detalhes</h3>
+        <button onclick="closeModal()" class="p-2 rounded-lg hover:bg-white/10 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl glass-strong border-mcGreen text-sm text-white shadow-2xl"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURAÇÃO SUPABASE
+    // =========================================================================
+    const SUPABASE_CONFIG = {
+      url: "COLE_SUA_SUPABASE_URL_AQUI",
+      anonKey: "COLE_SUA_SUPABASE_ANON_KEY_AQUI"
+    };
+
+    let supabaseClient = null;
+    if (
+      window.supabase &&
+      SUPABASE_CONFIG.url.startsWith("https://") &&
+      !SUPABASE_CONFIG.anonKey.includes("COLE_SUA")
+    ) {
+      supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+    }
+
+    // =========================================================================
+    // 2. CARGOS OFICIAIS DO MORRO DO CHAPADÃO
+    // =========================================================================
+    const CARGOS_OFICIAIS = [
+      { name: "Dono do Morro (GB/Bielzera)", sector: "1. Alta Liderança", desc: "Autoridade máxima, responsável pelas decisões finais, pela direção da comunidade e pelo futuro do morro." },
+      { name: "Braço Direito", sector: "1. Alta Liderança", desc: "Auxilia o dono e representa a liderança quando necessário." },
+      { name: "Conselho do Morro", sector: "1. Alta Liderança", desc: "Participa das decisões importantes e ajuda a liderança com opiniões e orientações." },
+      { name: "Patrão", sector: "1. Alta Liderança", desc: "Figura de liderança que acompanha a organização do morro." },
+      { name: "Gerente do Morro", sector: "1. Alta Liderança", desc: "Cuida do funcionamento da comunidade e acompanha sua organização." },
+      { name: "Gerente", sector: "2. Gerência", desc: "Ajuda a administrar os assuntos do morro e acompanha as atividades da comunidade." },
+      { name: "Subgerente", sector: "2. Gerência", desc: "Auxilia o gerente e assume suas funções quando necessário." },
+      { name: "Caixa", sector: "2. Gerência", desc: "Organiza e registra a arrecadação do morro." },
+      { name: "Encarregado", sector: "2. Gerência", desc: "Acompanha tarefas e atividades da comunidade." },
+      { name: "Frente do Morro", sector: "2. Gerência", desc: "Responsável pela venda de produtos, gerenciamento da lojinha do morro e movimentação do estoque." },
+      { name: "Gerente de Recrutamento", sector: "2. Gerência", desc: "Divulga oportunidades, recebe interessados, apresenta as regras e organiza a entrada de novos moradores." },
+      { name: "Chefe da Guarda", sector: "2. Gerência", desc: "Coordena os membros da guarda e organiza as atividades de proteção do morro." },
+      { name: "Olheiro", sector: "3. Organização do Morro", desc: "Acompanha informações dos eventos do RP e comunica acontecimentos importantes à organização." },
+      { name: "Soldado de Morro", sector: "3. Organização do Morro", desc: "Responsável por atuar nas atividades do morro, participar de guerras e ações dentro do RP, cumprir as missões designadas e seguir as determinações da liderança." },
+      { name: "Vigia do Morro", sector: "3. Organização do Morro", desc: "Ajuda a observar a movimentação da comunidade e comunicar situações importantes à administração." },
+      { name: "Resp. da Entrada", sector: "3. Organização do Morro", desc: "Responsável por controlar o acesso, receber visitantes e orientar quem chega." },
+      { name: "Cria de Honra", sector: "4. Moradores e Fogueteiro", desc: "Reconhecimento especial por contribuição, respeito, lealdade e participação na comunidade." },
+      { name: "Morador", sector: "4. Moradores e Fogueteiro", desc: "Integrante sem cargo ou função definida. Pode participar de eventos e atividades quando convocado ou solicitar participação à liderança. Para conquistar um cargo e evoluir na hierarquia, deverá demonstrar presença, interesse, responsabilidade e comprometimento com o morro." },
+      { name: "Chegado", sector: "4. Moradores e Fogueteiro", desc: "Pessoa que está começando a participar da comunidade e conhecendo o funcionamento do morro." },
+      { name: "Fogueteiro", sector: "4. Moradores e Fogueteiro", desc: "Fogueteiro = Soldado em formação. Integrante novato que está aprendendo as regras, conhecendo o morro e se preparando para evoluir na hierarquia." }
+    ];
+
+    // =========================================================================
+    // 3. MEMBROS REGISTRADOS OFICIAIS (INCLUINDO ARAÚJO E FGT_BEN)
+    // =========================================================================
+    const MEMBROS_REGISTRADOS = [
+      { id: "3238", name: "02_PATATA", nick: "02_PATATA", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "2799", name: "03_BAHIA", nick: "03_BAHIA", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "1722", name: "DONO DO MORRO", nick: "DONO DO MORRO", discord: "", role: "Dono do Morro (GB/Bielzera)", status: "Ativo", pin: "" },
+      { id: "7605", name: "FGT CONNOR DYGERIAS", nick: "FGT CONNOR DYGERIAS", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "2707", name: "FRENTE CH", nick: "FRENTE CH", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "2175", name: "01__SEM__NOME", nick: "01__SEM__NOME", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "2400", name: "CDH ANJO", nick: "CDH ANJO", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "2012", name: "FGT AKAI", nick: "FGT AKAI", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "6509", name: "FGT CAIO", nick: "FGT CAIO", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "3327", name: "FGT CARIOCA", nick: "FGT CARIOCA", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "5664", name: "FGT CONNOR2", nick: "FGT CONNOR2", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "5067", name: "FGT GRICH BALA", nick: "FGT GRICH BALA", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "7380", name: "FGT GUI SANTOS", nick: "FGT GUI SANTOS", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "6799", name: "FGT JAPA", nick: "FGT JAPA", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "7125", name: "FGT JNZIN TREM", nick: "FGT JNZIN TREM", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "6152", name: "FGT LEANDRIN", nick: "FGT LEANDRIN", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "4278", name: "FGT PERTUBADO", nick: "FGT PERTUBADO", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "4174", name: "FGT RAFFA", nick: "FGT RAFFA", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "8052", name: "FGT SAGAZ", nick: "FGT SAGAZ", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "3014", name: "FRENTE BOYZÃO", nick: "FRENTE BOYZÃO", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "3456", name: "SDD_ARAUJO", nick: "SDD_ARAUJO", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" },
+      { id: "7916", name: "FGT_BEN", nick: "FGT_BEN", discord: "", role: "Soldado de Morro", status: "Ativo", pin: "" }
+    ];
+
+    // =========================================================================
+    // 4. ESTADO DA APLICAÇÃO
+    // =========================================================================
+    const state = {
+      route: 'home',
+      currentStep: 0,
+      formAnswers: {},
+      currentMember: null,
+      currentAdmin: null,
+      currentAdminTab: 'dashboard',
+      currentMemberTab: 'comunicados',
+      charts: {},
+      settings: {
+        presentation: "Bem-vindo à plataforma oficial do Morro do Chapadão no Life City RP Mobile. Uma organização construída sobre disciplina, respeito à hierarquia e irmandade.",
+        discordLink: "https://discord.gg/sSCTwmFxK",
+        recruitmentOpen: true,
+        memberAreaOpen: true,
+        maintenance: ""
+      },
+      roles: CARGOS_OFICIAIS.map(r => ({ ...r })),
+      members: MEMBROS_REGISTRADOS.map(m => ({ ...m })),
+      applications: [],
+      announcements: [],
+      rules: [],
+      events: [],
+      admins: [],
+      logs: []
+    };
+
+    // Mescla ./membros.json se existir e garante que ninguém fique faltando
+    async function syncMembersFromJson() {
+      try {
+        const res = await fetch('./membros.json?t=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const mapa = new Map();
+          state.members.forEach(m => mapa.set(`${m.name.toLowerCase()}|${m.id}`, m));
+          data.forEach(item => {
+            const name = String(item.nome || item.name || '').trim();
+            const id = String(item.id || '').trim();
+            if (!name && !id) return;
+            const entry = {
+              id,
+              name,
+              nick: String(item.nick || name).trim(),
+              discord: String(item.discord || '').trim(),
+              role: String(item.cargo || item.role || 'Soldado de Morro').trim(),
+              status: item.status || 'Ativo',
+              pin: String(item.pin || '').trim()
+            };
+            mapa.set(`${name.toLowerCase()}|${id}`, entry);
+          });
+          state.members = Array.from(mapa.values());
+          if (state.route === 'admin' && state.currentAdmin && state.currentAdminTab === 'membros') {
+            renderAdminTab();
+          }
+        }
+      } catch (e) {
+        // Mantém MEMBROS_REGISTRADOS caso o arquivo não exista ou rode localmente
+      }
+    }
+
+    const RECRUITMENT_QUESTIONS = [
+      { id: 1, label: "1. Nome:", type: "text", step: 0, placeholder: "Seu nome" },
+      { id: 2, label: "2. Idade:", type: "number", step: 0, placeholder: "Sua idade" },
+      { id: 3, label: "3. Nick no jogo:", type: "text", step: 0, placeholder: "Ex: SeuNick_RP" },
+      { id: 4, label: "4. ID no jogo:", type: "text", step: 0, placeholder: "Ex: 1234" },
+      { id: 5, label: "5. Discord:", type: "text", step: 1, placeholder: "Ex: usuario#0000" },
+      { id: 6, label: "6. Há quanto tempo joga Life City RP Mobile?", type: "text", step: 1, placeholder: "Ex: 6 meses" },
+      { id: 7, label: "7. Já participou de alguma facção? Qual?", type: "text", step: 1, placeholder: "Sim / Não e qual" },
+      { id: 8, label: "8. Por que deseja entrar no MORRO DO CHAPADÃO?", type: "textarea", step: 2, placeholder: "Explique sua motivação" },
+      { id: 9, label: "9. Você consegue participar de reuniões, festas e eventos da nossa favela?", type: "text", step: 2, placeholder: "Sim / Não" },
+      { id: 10, label: "10. Quantas horas por dia costuma jogar?", type: "text", step: 2, placeholder: "Ex: 3 horas" },
+      { id: 11, label: "11. Você sabe respeitar a hierarquia e as regras da facção?", type: "text", step: 3, placeholder: "Sim / Não" },
+      { id: 12, label: "12. Está disposto a cumprir as metas e contribuir com a família?", type: "text", step: 3, placeholder: "Sim / Não" },
+      { id: 13, label: "13. O que você faria se um membro da família estivesse precisando de ajuda?", type: "textarea", step: 3, placeholder: "Descreva sua atitude" },
+      { id: 14, label: "14. Você promete ser leal e respeitar todos os membros do MORRO DO CHAPADÃO?", type: "text", step: 3, placeholder: "Sim, prometo" }
+    ];
+
+    // =========================================================================
+    // 5. UTILITÁRIOS DE UI
+    // =========================================================================
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl glass-strong text-sm text-white shadow-2xl border ${isError ? 'border-red-500' : 'border-mcGreen'}`;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('globalModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('globalModal').classList.add('hidden');
+    }
+
+    function addLog(action) {
+      const who = state.currentAdmin ? `${state.currentAdmin.name} (${state.currentAdmin.role})` : 'Sistema';
+      state.logs.unshift({ who, action, when: new Date().toLocaleString('pt-BR') });
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      const show = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !show);
+      icon.className = show ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+    }
+
+    function applySettingsToUI() {
+      document.getElementById('homePresentation').textContent = state.settings.presentation;
+      document.getElementById('supportCardLink').href = state.settings.discordLink;
+      const mBanner = document.getElementById('maintenanceBanner');
+      if (state.settings.maintenance.trim()) {
+        document.getElementById('maintenanceText').textContent = state.settings.maintenance;
+        mBanner.classList.remove('hidden');
+      } else {
+        mBanner.classList.add('hidden');
+      }
+      document.getElementById('recruitmentClosedNotice').classList.toggle('hidden', state.settings.recruitmentOpen);
+      document.getElementById('recruitmentContainer').classList.toggle('hidden', !state.settings.recruitmentOpen);
+      document.getElementById('memberClosedNotice').classList.toggle('hidden', state.settings.memberAreaOpen);
+      if (!state.settings.memberAreaOpen) {
+        document.getElementById('memberLoginBox').classList.add('hidden');
+        document.getElementById('memberDashboard').classList.add('hidden');
+      } else if (!state.currentMember) {
+        document.getElementById('memberLoginBox').classList.remove('hidden');
+      }
+      if (supabaseClient) {
+        document.getElementById('supabaseStatusBadge').textContent = "Conectado ao Supabase";
+      }
+    }
+
+    // =========================================================================
+    // 6. ROTEAMENTO SPA
+    // =========================================================================
+    function navigate(route) {
+      state.route = route;
+      document.querySelectorAll('.route-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${route}`);
+      if (target) target.classList.remove('hidden');
+      window.location.hash = route;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      applySettingsToUI();
+      if (route === 'recruitment') renderStep();
+      if (route === 'admin' && state.currentAdmin) renderAdminTab();
+    }
+
+    // =========================================================================
+    // 7. FORMULÁRIO DE RECRUTAMENTO (14 PERGUNTAS)
+    // =========================================================================
+    function renderStep() {
+      const container = document.getElementById('stepContent');
+      const totalSteps = 5;
+      const pct = Math.round(((state.currentStep + 1) / totalSteps) * 100);
+      document.getElementById('stepLabel').textContent = `ETAPA ${state.currentStep + 1} DE ${totalSteps}` + (state.currentStep === 4 ? ' (REVISÃO)' : '');
+      document.getElementById('stepPercent').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('formError').classList.add('hidden');
+
+      document.getElementById('btnPrevStep').classList.toggle('invisible', state.currentStep === 0);
+      document.getElementById('btnNextStep').classList.toggle('hidden', state.currentStep === 4);
+      document.getElementById('btnSubmitForm').classList.toggle('hidden', state.currentStep !== 4);
+
+      if (state.currentStep < 4) {
+        const qs = RECRUITMENT_QUESTIONS.filter(q => q.step === state.currentStep);
+        container.innerHTML = qs.map(q => {
+          const val = (state.formAnswers[q.id] || '').replace(/"/g, '&quot;');
+          if (q.type === 'textarea') {
+            return `
+              <div>
+                <label class="block text-sm font-semibold text-white mb-1.5">${q.label} <span class="text-mcYellow">*</span></label>
+                <textarea rows="3" data-qid="${q.id}" placeholder="${q.placeholder}"
+                  class="w-full px-4 py-3 rounded-xl bg-black/50 border border-mcGreen/40 focus:border-mcYellow outline-none text-sm text-white">${state.formAnswers[q.id] || ''}</textarea>
+              </div>`;
+          }
+          return `
+            <div>
+              <label class="block text-sm font-semibold text-white mb-1.5">${q.label} <span class="text-mcYellow">*</span></label>
+              <input type="${q.type}" data-qid="${q.id}" value="${val}" placeholder="${q.placeholder}"
+                class="w-full px-4 py-3 rounded-xl bg-black/50 border border-mcGreen/40 focus:border-mcYellow outline-none text-sm text-white" />
+            </div>`;
+        }).join('');
+      } else {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <h3 class="font-display text-xl text-mcYellow">Revise suas 14 respostas antes de finalizar:</h3>
+            <div class="grid grid-cols-1 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
+              ${RECRUITMENT_QUESTIONS.map(q => `
+                <div class="p-3 rounded-xl bg-black/40 border border-white/10">
+                  <div class="text-xs text-mcGreen font-semibold">${q.label}</div>
+                  <div class="text-sm text-white mt-0.5 break-words">${state.formAnswers[q.id] || '—'}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      }
+    }
+
+    function saveCurrentStep() {
+      const inputs = document.querySelectorAll('#stepContent [data-qid]');
+      let missing = null;
+      inputs.forEach(el => {
+        const val = el.value.trim();
+        state.formAnswers[el.dataset.qid] = val;
+        if (!val && !missing) missing = el.dataset.qid;
+      });
+      return missing;
+    }
+
+    function nextStep() {
+      const missing = saveCurrentStep();
+      if (missing) {
+        document.getElementById('formErrorText').textContent = `A pergunta ${missing} é obrigatória. Preencha todos os campos para continuar.`;
+        document.getElementById('formError').classList.remove('hidden');
+        return;
+      }
+      state.currentStep++;
+      renderStep();
+    }
+
+    function prevStep() {
+      saveCurrentStep();
+      if (state.currentStep > 0) state.currentStep--;
+      renderStep();
+    }
+
+    function submitRecruitment() {
+      const code = Math.floor(1000 + Math.random() * 9000);
+      const protocol = `MC-2026-${code}`;
+      const record = {
+        protocol,
+        date: new Date().toLocaleString('pt-BR'),
+        name: state.formAnswers[1],
+        gameId: state.formAnswers[4],
+        nick: state.formAnswers[3],
+        discord: state.formAnswers[5],
+        status: 'Pendente',
+        notes: '',
+        answers: { ...state.formAnswers }
+      };
+      state.applications.unshift(record);
+      addLog(`Nova inscrição recebida: ${record.name} (${protocol})`);
+
+      document.getElementById('recruitmentForm').classList.add('hidden');
+      document.getElementById('recruitmentProgressWrapper').classList.add('hidden');
+      document.getElementById('generatedProtocol').textContent = protocol;
+      document.getElementById('recruitmentSuccess').classList.remove('hidden');
+      showToast(`Inscrição enviada! Protocolo ${protocol}`);
+    }
+
+    function resetRecruitment() {
+      state.currentStep = 0;
+      state.formAnswers = {};
+      document.getElementById('recruitmentForm').classList.remove('hidden');
+      document.getElementById('recruitmentProgressWrapper').classList.remove('hidden');
+      document.getElementById('recruitmentSuccess').classList.add('hidden');
+      renderStep();
+    }
+
+    // =========================================================================
+    // 8. ÁREA DO MEMBRO
+    // =========================================================================
+    function memberLogin() {
+      const name = document.getElementById('memLoginName').value.trim().toLowerCase();
+      const id = document.getElementById('memLoginId').value.trim();
+      const pin = document.getElementById('memLoginPin').value.trim();
+      const err = document.getElementById('memberLoginError');
+
+      const found = state.members.find(m => {
+        const matchName = !name || m.name.toLowerCase() === name || (m.nick || '').toLowerCase() === name;
+        const matchId = !id || String(m.id).trim() === id;
+        const hasIdentity = Boolean(name || id);
+        const matchPin = !m.pin || m.pin === pin;
+        return hasIdentity && matchName && matchId && m.status === 'Ativo' && matchPin;
+      });
+
+      if (!found) {
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      state.currentMember = found;
+      document.getElementById('memberLoginBox').classList.add('hidden');
+      document.getElementById('memberDashboard').classList.remove('hidden');
+      document.getElementById('memDashName').textContent = found.name;
+      document.getElementById('memDashNick').textContent = found.nick || found.name;
+      document.getElementById('memDashId').textContent = found.id;
+      document.getElementById('memDashRole').textContent = found.role || 'Soldado de Morro';
+      document.getElementById('memDashStatus').textContent = found.status;
+      switchMemberTab('comunicados');
+    }
+
+    function memberLogout() {
+      state.currentMember = null;
+      document.getElementById('memberDashboard').classList.add('hidden');
+      document.getElementById('memberLoginBox').classList.remove('hidden');
+    }
+
+    function switchMemberTab(tab) {
+      state.currentMemberTab = tab;
+      document.querySelectorAll('.mem-tab').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = active
+          ? 'mem-tab px-4 py-2 rounded-xl text-sm font-semibold bg-mcGreen text-white'
+          : 'mem-tab px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300';
+      });
+      const el = document.getElementById('memberTabContent');
+      if (tab === 'comunicados') {
+        el.innerHTML = state.announcements.length
+          ? state.announcements.map(a => `<div class="p-4 mb-3 rounded-xl bg-black/40 border border-mcGreen/30"><div class="font-bold text-mcYellow">${a.title}</div><div class="text-sm text-slate-300 mt-1">${a.content}</div><div class="text-[11px] text-slate-500 mt-2">${a.date}</div></div>`).join('')
+          : `<p class="text-slate-400 text-sm">Nenhum comunicado publicado pela liderança.</p>`;
+      } else if (tab === 'hierarquia') {
+        el.innerHTML = state.roles.length
+          ? state.roles.map(r => `<div class="p-4 mb-3 rounded-xl bg-black/40 border border-white/10"><div class="text-xs text-mcGreen font-semibold uppercase">${r.sector || 'Hierarquia'}</div><div class="font-bold text-white mt-0.5">${r.name}</div><div class="text-sm text-slate-300 mt-1">${r.desc || ''}</div></div>`).join('')
+          : `<p class="text-slate-400 text-sm">Nenhum cargo cadastrado pela liderança.</p>`;
+      } else if (tab === 'regras') {
+        el.innerHTML = state.rules.length
+          ? state.rules.map((r, i) => `<div class="p-3 mb-2 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200"><span class="text-mcYellow font-bold mr-2">${i + 1}.</span>${r.text}</div>`).join('')
+          : `<p class="text-slate-400 text-sm">Nenhuma regra interna cadastrada.</p>`;
+      } else if (tab === 'eventos') {
+        el.innerHTML = state.events.length
+          ? state.events.map(e => `<div class="p-4 mb-3 rounded-xl bg-black/40 border border-mcYellow/30"><div class="font-bold text-mcYellow">${e.title}</div><div class="text-sm text-slate-300 mt-1">${e.desc}</div><div class="text-xs text-mcGreen mt-2"><i class="fa-solid fa-calendar mr-1"></i>${e.date} às ${e.time}</div></div>`).join('')
+          : `<p class="text-slate-400 text-sm">Nenhum evento futuro agendado.</p>`;
+      } else {
+        el.innerHTML = `<div class="space-y-2 text-sm text-slate-300"><div class="font-display text-lg text-white">MORRO DO CHAPADÃO 🇧🇷</div><p>Slogan: <strong class="text-mcYellow">LEALDADE, RESPEITO E UNIÃO.</strong></p><p>Lema: <strong class="text-mcGreen">NOSSO MORRO, NOSSA HISTÓRIA!</strong> • Fogueteiro = Soldado em formação.</p><p>Servidor: Life City RP Mobile.</p><p>Dúvidas ou suporte: <a href="${state.settings.discordLink}" target="_blank" class="text-mcYellow underline">Discord Oficial</a>.</p></div>`;
+      }
+    }
+
+    // =========================================================================
+    // 9. PAINEL ADMINISTRATIVO
+    // =========================================================================
+    const ADMIN_ACCESS_CODE = "CHAPADÃOOFICIAL226";
+
+    function toggleAdminCodeVisibility() {
+      const input = document.getElementById('adminAccessCode');
+      const icon = document.getElementById('adminCodeEyeIcon');
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      icon.className = isPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    }
+
+    function adminLogin() {
+      const code = document.getElementById('adminAccessCode').value.trim();
+      const err = document.getElementById('adminLoginError');
+      if (code !== ADMIN_ACCESS_CODE) {
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      document.getElementById('adminAccessCode').value = '';
+      state.currentAdmin = { name: "Liderança Oficial", user: "admin", role: "DONO" };
+      addLog("Acesso administrativo autorizado via código oficial");
+      openAdminPanel();
+      showToast("Acesso autorizado! Bem-vindo ao Painel Administrativo.");
+    }
+
+    function openAdminPanel() {
+      document.getElementById('adminLoginBox').classList.add('hidden');
+      document.getElementById('adminPanel').classList.remove('hidden');
+      document.getElementById('adminRoleBadge').textContent = state.currentAdmin.role;
+      document.getElementById('adminNameBadge').textContent = state.currentAdmin.name;
+      switchAdminTab('dashboard');
+    }
+
+    function adminLogout() {
+      state.currentAdmin = null;
+      document.getElementById('adminPanel').classList.add('hidden');
+      document.getElementById('adminLoginBox').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      state.currentAdminTab = tab;
+      document.querySelectorAll('.admin-tab').forEach(b => {
+        const active = b.dataset.atab === tab;
+        b.className = active
+          ? 'admin-tab w-full text-left px-3 py-2.5 rounded-xl bg-mcGreen/25 text-mcYellow font-semibold flex items-center gap-2.5'
+          : 'admin-tab w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 flex items-center gap-2.5';
+      });
+      renderAdminTab();
+    }
+
+    function renderAdminTab() {
+      const el = document.getElementById('adminTabContent');
+      const isOwner = state.currentAdmin?.role === 'DONO';
+      const tab = state.currentAdminTab;
+
+      if (tab === 'dashboard') {
+        const activeM = state.members.filter(m => m.status === 'Ativo').length;
+        const inactiveM = state.members.filter(m => m.status !== 'Ativo').length;
+        const pend = state.applications.filter(a => a.status === 'Pendente').length;
+        const appr = state.applications.filter(a => a.status === 'Aprovado').length;
+        const rej = state.applications.filter(a => a.status === 'Recusado').length;
+
+        el.innerHTML = `
+          <h2 class="font-display text-2xl text-white mb-4">DASHBOARD</h2>
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-black/40 border border-mcGreen/30"><div class="text-xs text-slate-400">Total de Membros</div><div class="text-2xl font-bold text-white mt-1">${state.members.length}</div></div>
+            <div class="p-4 rounded-xl bg-black/40 border border-mcGreen/30"><div class="text-xs text-slate-400">Ativos / Inativos</div><div class="text-2xl font-bold text-mcGreen mt-1">${activeM} / ${inactiveM}</div></div>
+            <div class="p-4 rounded-xl bg-black/40 border border-mcYellow/30"><div class="text-xs text-slate-400">Total Inscrições</div><div class="text-2xl font-bold text-mcYellow mt-1">${state.applications.length}</div></div>
+            <div class="p-4 rounded-xl bg-black/40 border border-white/10"><div class="text-xs text-slate-400">Pendentes</div><div class="text-2xl font-bold text-yellow-300 mt-1">${pend}</div></div>
+            <div class="p-4 rounded-xl bg-black/40 border border-white/10"><div class="text-xs text-slate-400">Aprovadas</div><div class="text-2xl font-bold text-mcGreen mt-1">${appr}</div></div>
+            <div class="p-4 rounded-xl bg-black/40 border border-white/10"><div class="text-xs text-slate-400">Recusadas</div><div class="text-2xl font-bold text-red-400 mt-1">${rej}</div></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-black/40 border border-white/10"><canvas id="chartApps" height="180"></canvas></div>
+            <div class="p-4 rounded-xl bg-black/40 border border-white/10"><canvas id="chartMembers" height="180"></canvas></div>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sm text-mcYellow mb-2">Atividades Recentes</h3>
+            <div class="space-y-1.5 max-h-40 overflow-y-auto text-xs text-slate-300">
+              ${state.logs.length ? state.logs.slice(0, 8).map(l => `<div class="p-2 rounded-lg bg-black/30 flex justify-between"><span><strong>${l.who}:</strong> ${l.action}</span><span class="text-slate-500">${l.when}</span></div>`).join('') : '<p class="text-slate-500">Nenhuma atividade registrada ainda.</p>'}
+            </div>
+          </div>`;
+
+        setTimeout(() => {
+          const ctx1 = document.getElementById('chartApps');
+          if (ctx1) {
+            new Chart(ctx1, {
+              type: 'doughnut',
+              data: { labels: ['Pendentes', 'Aprovadas', 'Recusadas'], datasets: [{ data: [pend || 0, appr || 0, rej || 0], backgroundColor: ['#ffdf00', '#009c3b', '#ef4444'], borderWidth: 0 }] },
+              options: { plugins: { legend: { labels: { color: '#cbd5e1' } } } }
+            });
+          }
+          const ctx2 = document.getElementById('chartMembers');
+          if (ctx2) {
+            new Chart(ctx2, {
+              type: 'bar',
+              data: { labels: ['Ativos', 'Inativos'], datasets: [{ label: 'Membros', data: [activeM, inactiveM], backgroundColor: ['#009c3b', '#64748b'] }] },
+              options: { plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#cbd5e1' } }, y: { ticks: { color: '#cbd5e1', stepSize: 1 } } } }
+            });
+          }
+        }, 50);
+      } else if (tab === 'recrutamento') {
+        el.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h2 class="font-display text-2xl text-white">RECRUTAMENTO</h2>
+            <input id="searchApp" oninput="renderAdminTab()" placeholder="Pesquisar por nome ou ID" class="px-3 py-2 rounded-xl bg-black/50 border border-mcGreen/40 text-xs text-white outline-none">
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-mcYellow border-b border-white/10"><tr><th class="py-2">Protocolo</th><th>Nome</th><th>ID</th><th>Data</th><th>Status</th><th class="text-right">Ações</th></tr></thead>
+              <tbody>
+                ${state.applications.length ? state.applications.map((a, idx) => `
+                  <tr class="border-b border-white/5">
+                    <td class="py-3 font-tech text-mcYellow">${a.protocol}</td>
+                    <td>${a.name}</td>
+                    <td>${a.gameId}</td>
+                    <td class="text-xs text-slate-400">${a.date}</td>
+                    <td><span class="px-2 py-0.5 rounded-full text-xs bg-white/10">${a.status}</span></td>
+                    <td class="text-right"><button onclick="viewApplication(${idx})" class="px-3 py-1 rounded-lg bg-mcGreen/30 text-mcGreen hover:bg-mcGreen hover:text-white text-xs font-semibold">Ler 14 respostas</button></td>
+                  </tr>`).join('') : '<tr><td colspan="6" class="py-6 text-center text-slate-400 text-sm">Nenhuma inscrição recebida ainda.</td></tr>'}
+              </tbody>
+            </table>
+          </div>`;
+      } else if (tab === 'membros') {
+        el.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="font-display text-2xl text-white">MEMBROS (${state.members.length})</h2>
+            <button onclick="openAddMemberModal()" class="px-4 py-2 rounded-xl bg-mcGreen text-white text-xs font-bold">+ Cadastrar Membro</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-mcYellow border-b border-white/10"><tr><th class="py-2">ID</th><th>Nome</th><th>Nick</th><th>Discord</th><th>Cargo</th><th>Status</th><th class="text-right">Ações</th></tr></thead>
+              <tbody>
+                ${state.members.length ? state.members.map((m, i) => `
+                  <tr class="border-b border-white/5">
+                    <td class="py-2.5 font-semibold text-mcYellow">${m.id}</td><td>${m.name}</td><td>${m.nick || m.name}</td><td>${m.discord || '—'}</td><td>${m.role || 'Soldado de Morro'}</td><td>${m.status}</td>
+                    <td class="text-right space-x-1">
+                      <button onclick="toggleMemberStatus(${i})" class="px-2 py-1 rounded bg-mcYellow/20 text-mcYellow text-xs">${m.status === 'Ativo' ? 'Desativar' : 'Ativar'}</button>
+                      <button onclick="deleteMember(${i})" class="px-2 py-1 rounded bg-red-500/20 text-red-400 text-xs">Arquivar</button>
+                    </td>
+                  </tr>`).join('') : '<tr><td colspan="7" class="py-6 text-center text-slate-400 text-sm">Nenhum membro cadastrado.</td></tr>'}
+              </tbody>
+            </table>
+          </div>`;
+      } else if (tab === 'hierarquia') {
+        el.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-2xl text-white">HIERARQUIA (${state.roles.length})</h2>
+            <button onclick="openAddRoleModal()" class="px-4 py-2 rounded-xl bg-mcGreen text-white text-xs font-bold">+ Novo Cargo</button>
+          </div>
+          <div class="space-y-2">
+            ${state.roles.length ? state.roles.map((r, i) => `<div class="p-3 rounded-xl bg-black/40 border border-white/10 flex justify-between items-center gap-3"><div><div class="text-[11px] text-mcGreen font-semibold uppercase">${r.sector || 'Hierarquia'}</div><div class="font-bold text-white">${r.name}</div><div class="text-xs text-slate-400">${r.desc}</div></div><button onclick="deleteRole(${i})" class="text-xs text-red-400 hover:underline shrink-0">Excluir</button></div>`).join('') : '<p class="text-slate-400 text-sm">Nenhum cargo criado.</p>'}
+          </div>`;
+      } else if (tab === 'comunicados') {
+        el.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-2xl text-white">COMUNICADOS</h2>
+            <button onclick="openAddAnnouncementModal()" class="px-4 py-2 rounded-xl bg-mcGreen text-white text-xs font-bold">+ Publicar Aviso</button>
+          </div>
+          <div class="space-y-2">
+            ${state.announcements.length ? state.announcements.map((a, i) => `<div class="p-3 rounded-xl bg-black/40 border border-white/10 flex justify-between items-start"><div><div class="font-bold text-mcYellow">${a.title}</div><div class="text-xs text-slate-300 mt-1">${a.content}</div></div><button onclick="state.announcements.splice(${i},1);addLog('Excluiu comunicado');renderAdminTab()" class="text-xs text-red-400">Excluir</button></div>`).join('') : '<p class="text-slate-400 text-sm">Nenhum comunicado publicado.</p>'}
+          </div>`;
+      } else if (tab === 'regras') {
+        el.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-2xl text-white">REGRAS INTERNAS</h2>
+            <button onclick="openAddRuleModal()" class="px-4 py-2 rounded-xl bg-mcGreen text-white text-xs font-bold">+ Nova Regra</button>
+          </div>
+          <div class="space-y-2">
+            ${state.rules.length ? state.rules.map((r, i) => `<div class="p-3 rounded-xl bg-black/40 border border-white/10 flex justify-between"><span class="text-sm">${i + 1}. ${r.text}</span><button onclick="state.rules.splice(${i},1);addLog('Excluiu regra');renderAdminTab()" class="text-xs text-red-400">Excluir</button></div>`).join('') : '<p class="text-slate-400 text-sm">Nenhuma regra cadastrada.</p>'}
+          </div>`;
+      } else if (tab === 'eventos') {
+        el.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-2xl text-white">EVENTOS</h2>
+            <button onclick="openAddEventModal()" class="px-4 py-2 rounded-xl bg-mcGreen text-white text-xs font-bold">+ Criar Evento</button>
+          </div>
+          <div class="space-y-2">
+            ${state.events.length ? state.events.map((e, i) => `<div class="p-3 rounded-xl bg-black/40 border border-white/10 flex justify-between"><div><div class="font-bold text-mcYellow">${e.title}</div><div class="text-xs text-slate-300">${e.desc} • ${e.date} ${e.time}</div></div><button onclick="state.events.splice(${i},1);addLog('Excluiu evento');renderAdminTab()" class="text-xs text-red-400">Excluir</button></div>`).join('') : '<p class="text-slate-400 text-sm">Nenhum evento agendado.</p>'}
+          </div>`;
+      } else if (tab === 'administradores') {
+        el.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-2xl text-white">ADMINISTRADORES</h2>
+            ${isOwner ? `<button onclick="openAddAdminModal()" class="px-4 py-2 rounded-xl bg-mcGreen text-white text-xs font-bold">+ Novo Admin</button>` : `<span class="text-xs text-mcYellow">Somente DONO gerencia</span>`}
+          </div>
+          <div class="space-y-2">
+            ${state.admins.length ? state.admins.map(a => `<div class="p-3 rounded-xl bg-black/40 border border-white/10 flex justify-between"><span><strong>${a.name}</strong> (${a.user})</span><span class="text-xs text-mcYellow">${a.role}</span></div>`).join('') : '<p class="text-slate-400 text-sm">Configure os administradores reais via Supabase Auth ou adicione no Modo Demo.</p>'}
+          </div>`;
+      } else if (tab === 'historico') {
+        el.innerHTML = `<h2 class="font-display text-2xl text-white mb-4">HISTÓRICO DE AUDITORIA</h2><div class="space-y-2">${state.logs.length ? state.logs.map(l => `<div class="p-3 rounded-xl bg-black/40 border border-white/10 text-xs flex justify-between"><span><strong class="text-mcYellow">${l.who}</strong> — ${l.action}</span><span class="text-slate-500">${l.when}</span></div>`).join('') : '<p class="text-slate-400 text-sm">Sem registros.</p>'}</div>`;
+      } else if (tab === 'configuracoes') {
+        if (!isOwner) {
+          el.innerHTML = `<p class="text-mcYellow text-sm">Apenas o DONO pode alterar as configurações do site.</p>`;
+          return;
+        }
+        el.innerHTML = `
+          <h2 class="font-display text-2xl text-white mb-4">CONFIGURAÇÕES (DONO)</h2>
+          <div class="space-y-4 max-w-xl">
+            <div><label class="text-xs text-slate-300">Apresentação da Home</label><textarea id="cfgPres" rows="3" class="w-full mt-1 px-3 py-2 rounded-xl bg-black/50 border border-mcGreen/40 text-sm text-white">${state.settings.presentation}</textarea></div>
+            <div><label class="text-xs text-slate-300">Link do Discord</label><input id="cfgDiscord" value="${state.settings.discordLink}" class="w-full mt-1 px-3 py-2 rounded-xl bg-black/50 border border-mcGreen/40 text-sm text-white"></div>
+            <div><label class="text-xs text-slate-300">Aviso de Manutenção (vazio = desativado)</label><input id="cfgMaint" value="${state.settings.maintenance}" class="w-full mt-1 px-3 py-2 rounded-xl bg-black/50 border border-mcGreen/40 text-sm text-white"></div>
+            <div class="flex gap-6 text-sm">
+              <label class="flex items-center gap-2"><input type="checkbox" id="cfgRecOpen" ${state.settings.recruitmentOpen ? 'checked' : ''}> Recrutamento aberto</label>
+              <label class="flex items-center gap-2"><input type="checkbox" id="cfgMemOpen" ${state.settings.memberAreaOpen ? 'checked' : ''}> Área de membros aberta</label>
+            </div>
+            <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-mcGreen text-white font-bold text-sm">Salvar Configurações</button>
+          </div>`;
+      }
+    }
+
+    function viewApplication(idx) {
+      const a = state.applications[idx];
+      openModal(`Inscrição ${a.protocol}`, `
+        <div class="space-y-3 text-sm">
+          <div class="text-slate-300"><strong>Status:</strong> ${a.status} • <strong>Data:</strong> ${a.date}</div>
+          <div class="max-h-72 overflow-y-auto space-y-2 pr-1">
+            ${RECRUITMENT_QUESTIONS.map(q => `<div class="p-2.5 rounded-lg bg-black/40 border border-white/10"><div class="text-xs text-mcGreen font-semibold">${q.label}</div><div>${a.answers[q.id] || '—'}</div></div>`).join('')}
+          </div>
+          <textarea id="appNotes" placeholder="Observações privadas da liderança" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-xs text-white">${a.notes || ''}</textarea>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button onclick="updateAppStatus(${idx}, 'Aprovado', true)" class="px-4 py-2 rounded-xl bg-mcGreen text-white text-xs font-bold">Aprovar e Cadastrar Membro</button>
+            <button onclick="updateAppStatus(${idx}, 'Recusado', false)" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">Recusar</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function updateAppStatus(idx, status, addAsMember) {
+      const a = state.applications[idx];
+      a.status = status;
+      a.notes = document.getElementById('appNotes').value;
+      if (addAsMember) {
+        state.members.push({ id: a.gameId, name: a.name, nick: a.nick, discord: a.discord, role: "Soldado de Morro", status: 'Ativo', pin: '' });
+      }
+      addLog(`Alterou inscrição ${a.protocol} para ${status}`);
+      closeModal();
+      renderAdminTab();
+      showToast(`Inscrição marcada como ${status}`);
+    }
+
+    function openAddMemberModal() {
+      const roleOptions = state.roles.map(r => `<option value="${r.name.replace(/"/g, '&quot;')}">${r.name}</option>`).join('');
+      openModal('Cadastrar Membro', `
+        <div class="space-y-3">
+          <input id="nmName" placeholder="Nome" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm">
+          <input id="nmId" placeholder="ID no jogo" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm">
+          <input id="nmNick" placeholder="Nick" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm">
+          <input id="nmDiscord" placeholder="Discord" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm">
+          <select id="nmRole" class="w-full px-3 py-2 rounded-xl bg-black/80 border border-white/20 text-sm text-white">${roleOptions}</select>
+          <input id="nmPin" placeholder="PIN de acesso (opcional)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm">
+          <button onclick="saveNewMember()" class="w-full py-2.5 rounded-xl bg-mcGreen text-white font-bold text-sm">Salvar Membro</button>
+        </div>`);
+    }
+
+    function saveNewMember() {
+      const name = document.getElementById('nmName').value.trim();
+      const id = document.getElementById('nmId').value.trim();
+      if (!name || !id) return showToast('Nome e ID são obrigatórios', true);
+      state.members.push({
+        name, id,
+        nick: document.getElementById('nmNick').value.trim() || name,
+        discord: document.getElementById('nmDiscord').value.trim(),
+        role: document.getElementById('nmRole').value.trim() || 'Soldado de Morro',
+        pin: document.getElementById('nmPin').value.trim(),
+        status: 'Ativo'
+      });
+      addLog(`Cadastrou membro: ${name} (${id})`);
+      closeModal();
+      renderAdminTab();
+    }
+
+    function toggleMemberStatus(i) {
+      state.members[i].status = state.members[i].status === 'Ativo' ? 'Inativo' : 'Ativo';
+      addLog(`Alterou status de ${state.members[i].name}`);
+      renderAdminTab();
+    }
+
+    function deleteMember(i) {
+      const m = state.members[i];
+      state.members.splice(i, 1);
+      addLog(`Arquivou membro ${m.name}`);
+      renderAdminTab();
+    }
+
+    function openAddRoleModal() {
+      openModal('Novo Cargo', `<div class="space-y-3"><input id="nrSector" placeholder="Setor (ex: 3. Organização do Morro)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><input id="nrName" placeholder="Nome do cargo" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><input id="nrDesc" placeholder="Responsabilidades" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><button onclick="const n=document.getElementById('nrName').value.trim();if(!n)return;state.roles.push({sector:document.getElementById('nrSector').value.trim()||'Hierarquia',name:n,desc:document.getElementById('nrDesc').value.trim()});addLog('Criou cargo '+n);closeModal();renderAdminTab()" class="w-full py-2.5 rounded-xl bg-mcGreen text-white font-bold text-sm">Criar Cargo</button></div>`);
+    }
+
+    function deleteRole(i) {
+      const r = state.roles[i];
+      if (state.members.some(m => m.role === r.name)) return showToast('Cargo em uso por membro!', true);
+      state.roles.splice(i, 1);
+      addLog(`Excluiu cargo ${r.name}`);
+      renderAdminTab();
+    }
+
+    function openAddAnnouncementModal() {
+      openModal('Publicar Comunicado', `<div class="space-y-3"><input id="naTitle" placeholder="Título" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><textarea id="naContent" rows="3" placeholder="Mensagem" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"></textarea><button onclick="const t=document.getElementById('naTitle').value.trim();if(!t)return;state.announcements.unshift({title:t,content:document.getElementById('naContent').value.trim(),date:new Date().toLocaleDateString('pt-BR')});addLog('Publicou comunicado '+t);closeModal();renderAdminTab()" class="w-full py-2.5 rounded-xl bg-mcGreen text-white font-bold text-sm">Publicar</button></div>`);
+    }
+
+    function openAddRuleModal() {
+      openModal('Nova Regra Interna', `<div class="space-y-3"><textarea id="nrlText" rows="3" placeholder="Descrição da regra" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"></textarea><button onclick="const t=document.getElementById('nrlText').value.trim();if(!t)return;state.rules.push({text:t});addLog('Adicionou regra');closeModal();renderAdminTab()" class="w-full py-2.5 rounded-xl bg-mcGreen text-white font-bold text-sm">Salvar Regra</button></div>`);
+    }
+
+    function openAddEventModal() {
+      openModal('Criar Evento', `<div class="space-y-3"><input id="neTitle" placeholder="Título" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><input id="neDesc" placeholder="Descrição" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><div class="grid grid-cols-2 gap-2"><input type="date" id="neDate" class="px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><input type="time" id="neTime" class="px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"></div><button onclick="const t=document.getElementById('neTitle').value.trim();if(!t)return;state.events.push({title:t,desc:document.getElementById('neDesc').value.trim(),date:document.getElementById('neDate').value,time:document.getElementById('neTime').value});addLog('Criou evento '+t);closeModal();renderAdminTab()" class="w-full py-2.5 rounded-xl bg-mcGreen text-white font-bold text-sm">Criar Evento</button></div>`);
+    }
+
+    function openAddAdminModal() {
+      openModal('Novo Administrador', `<div class="space-y-3"><input id="adName" placeholder="Nome" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><input id="adUser" placeholder="Usuário" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><input id="adPass" type="password" placeholder="Senha" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-sm"><select id="adRole" class="w-full px-3 py-2 rounded-xl bg-black/80 border border-white/20 text-sm"><option value="MODERADOR">MODERADOR</option><option value="ADMINISTRADOR">ADMINISTRADOR</option><option value="DONO">DONO</option></select><button onclick="const n=document.getElementById('adName').value.trim();if(!n)return;state.admins.push({name:n,user:document.getElementById('adUser').value.trim(),pass:document.getElementById('adPass').value.trim(),role:document.getElementById('adRole').value});addLog('Adicionou admin '+n);closeModal();renderAdminTab()" class="w-full py-2.5 rounded-xl bg-mcGreen text-white font-bold text-sm">Salvar Admin</button></div>`);
+    }
+
+    function saveSettings() {
+      state.settings.presentation = document.getElementById('cfgPres').value.trim();
+      state.settings.discordLink = document.getElementById('cfgDiscord').value.trim();
+      state.settings.maintenance = document.getElementById('cfgMaint').value.trim();
+      state.settings.recruitmentOpen = document.getElementById('cfgRecOpen').checked;
+      state.settings.memberAreaOpen = document.getElementById('cfgMemOpen').checked;
+      addLog('Atualizou configurações do site');
+      applySettingsToUI();
+      showToast('Configurações salvas!');
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      syncMembersFromJson();
+      const hash = window.location.hash.replace('#', '');
+      navigate(['home', 'recruitment', 'member', 'admin'].includes(hash) ? hash : 'home');
+    });
+  </script>
+</body>
+</html>
